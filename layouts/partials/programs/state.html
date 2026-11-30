@@ -1,0 +1,28 @@
+{{- /*
+  Open/closed state of one program at build time, shared by llms.txt,
+  llms-full.txt, the per-page Markdown, JSON-LD and the JSON feed so they never
+  drift apart. Mirrors the HTML badges: `deadline` wins over `status`, and a
+  program without a deadline is closed only when its status is
+  "closed" / "종료". Returns a dict:
+  - closed:   bool
+  - deadline: "YYYY-MM-DD" or ""
+  - status:   front-matter `status` as written (free text, e.g. "Active", "운영 중")
+  - label:    short human-readable state in the page language
+*/ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $deadline := .Params.deadline | default "" -}}
+{{- $status := .Params.status | default "" -}}
+{{- $closed := false -}}
+{{- $label := "" -}}
+{{- if $deadline -}}
+  {{- $closed = lt $deadline $today -}}
+  {{- if $closed -}}
+    {{- $label = T "closed" -}}
+  {{- else -}}
+    {{- $label = T "llms_open_until" (dict "deadline" $deadline) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $closed = in (slice "closed" "종료") (lower $status) -}}
+  {{- $label = cond $closed (T "closed") $status -}}
+{{- end -}}
+{{- return dict "closed" $closed "deadline" $deadline "status" $status "label" $label -}}

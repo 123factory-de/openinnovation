@@ -42,3 +42,98 @@ other = "Open Innovation"
 
 [closed]
 other = "Closed"
+
+# ── LLM-oriented outputs (llms.txt, llms-full.txt, per-page Markdown, JSON-LD) ──
+
+[llms_open_until]
+other = "Open until {{ .deadline }}"
+
+[llms_summary]
+other = "A curated directory of global open innovation programs — corporate open innovation calls, venture-client programs, accelerators, startup challenges and partnering portals where companies and institutions look for external technologies, products and research. Run by 123 Factory GmbH (https://www.123factory.de/)."
+
+[llms_rule_source]
+other = "Every entry is written from the program's official website; the official page linked in each entry is authoritative."
+
+[llms_rule_state]
+other = "A program with a `deadline` (YYYY-MM-DD) is open until that date and closed after it. A program without a deadline is rolling or always open; its `status` (e.g. Active, Always Open) is free text."
+
+[llms_rule_taxonomy]
+other = "`industry` and `verticals` follow the PitchBook industry taxonomy and industry verticals."
+
+[llms_rule_lang]
+other = "The site is bilingual. This file covers the English version; the Korean version is at {{ .url }}."
+
+[llms_counts]
+other = "{{ .total }} programs ({{ .active }} open, {{ .closed }} closed), generated {{ .date }}. Open/closed state is as of the generation date — re-check the deadline against today's date."
+
+[llms_data]
+other = "Data"
+
+[llms_feed]
+other = "JSON feed of all programs"
+
+[llms_feed_desc]
+other = "company, state, deadline, industry, verticals, eligibility, summary, official URL, added (`date`) and updated (`lastmod`) dates, and the per-program Markdown URL"
+
+[llms_full]
+other = "All programs in one Markdown file (llms-full.txt)"
+
+[llms_full_desc]
+other = "full text of open programs and key facts of closed ones"
+
+[llms_open_programs]
+other = "Open programs (soonest deadline first, then rolling)"
+
+[llms_pages]
+other = "Pages"
+
+[llms_catalog]
+other = "Program catalog"
+
+[llms_catalog_desc]
+other = "every program, filterable by industry"
+
+[llms_full_title]
+other = "All programs"
+
+[llms_full_note]
+other = "This file summarizes official program pages for reference. Always confirm eligibility and dates on the official page."
+
+[llms_full_counts]
+other = "Generated {{ .date }}: {{ .active }} open programs (soonest deadline first, full text) and {{ .closed }} closed programs (key facts only)."
+
+[llms_closed_programs]
+other = "Closed programs (summary)"
+
+[llms_company]
+other = "Company / organizer"
+
+[llms_state]
+other = "State"
+
+[llms_deadline]
+other = "Deadline"
+
+[llms_eligibility]
+other = "Eligibility"
+
+[llms_industry]
+other = "Industry"
+
+[llms_verticals]
+other = "Verticals"
+
+[llms_official]
+other = "Official page"
+
+[llms_webpage]
+other = "Web page"
+
+[llms_updated]
+other = "Last updated"
+
+[llms_footer]
+other = "This document summarizes the official program page for reference. Always confirm eligibility and dates on the official page."
+
+[llms_source]
+other = "Source"

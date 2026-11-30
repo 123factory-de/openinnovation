@@ -1,0 +1,47 @@
+{{- /*
+  /llms.txt (and /ko/llms.txt) — LLM-oriented site guide (https://llmstxt.org/
+  format). Overrides the Blowfish theme's link-only llms.txt. Generated from
+  content, so it updates on every build. Program links point to the per-page
+  Markdown output (index.md).
+*/ -}}
+{{- $sorted := partial "programs/sorted.html" . -}}
+{{- $total := add (len $sorted.active) (len $sorted.closed) -}}
+{{- $other := "" -}}
+{{- range .Translations }}{{ with .OutputFormats.Get "llms" }}{{ $other = .Permalink }}{{ end }}{{ end -}}
+{{- $programs := site.GetPage "programs" -}}
+# {{ site.Title }}
+
+> {{ T "llms_summary" }}
+
+- {{ T "llms_rule_source" }}
+- {{ T "llms_rule_state" }}
+- {{ T "llms_rule_taxonomy" }}
+{{- with $other }}
+- {{ T "llms_rule_lang" (dict "url" .) }}
+{{- end }}
+- {{ T "llms_counts" (dict "total" $total "active" (len $sorted.active) "closed" (len $sorted.closed) "date" (now.Format "2006-01-02")) }}
+
+## {{ T "llms_data" }}
+
+{{ with $programs.OutputFormats.Get "json" -}}
+- [{{ T "llms_feed" }}]({{ .Permalink }}): {{ T "llms_feed_desc" }}
+{{ end -}}
+{{ with .OutputFormats.Get "llmsfull" -}}
+- [{{ T "llms_full" }}]({{ .Permalink }}): {{ T "llms_full_desc" }}
+{{ end }}
+## {{ T "llms_open_programs" }}
+{{ range $sorted.active }}
+{{- $s := partial "programs/state.html" . }}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ else }}{{ .Permalink }}{{ end }}): {{ with .Params.company }}{{ . }} · {{ end }}{{ $s.label }}{{ with .Params.summary }} — {{ . }}{{ end }}
+{{- end }}
+
+## {{ T "llms_pages" }}
+
+- [{{ T "llms_catalog" }}]({{ $programs.Permalink }}): {{ T "llms_catalog_desc" }}
+
+## Optional
+
+{{ range $sorted.closed -}}
+{{- $s := partial "programs/state.html" . -}}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ else }}{{ .Permalink }}{{ end }}): {{ with .Params.company }}{{ . }} · {{ end }}{{ $s.label }}{{ with $s.deadline }} ({{ . }}){{ end }}
+{{ end -}}

@@ -42,3 +42,98 @@ other = "오픈 이노베이션"
 
 [closed]
 other = "종료"
+
+# ── LLM-oriented outputs (llms.txt, llms-full.txt, per-page Markdown, JSON-LD) ──
+
+[llms_open_until]
+other = "{{ .deadline }}까지 모집"
+
+[llms_summary]
+other = "전 세계 오픈 이노베이션 프로그램(대기업 오픈 이노베이션 공모, 벤처 클라이언트 프로그램, 액셀러레이터, 스타트업 챌린지, 파트너링 포털)을 모아 한국어로 정리한 디렉터리입니다. 기업과 기관이 외부 기술·제품·연구 역량을 찾는 프로그램을 다룹니다. 123 Factory GmbH(https://www.123factory.de/)가 운영합니다."
+
+[llms_rule_source]
+other = "모든 항목은 각 프로그램의 공식 웹사이트를 근거로 작성하며, 각 항목에 연결된 공식 페이지가 최종 기준입니다."
+
+[llms_rule_state]
+other = "`deadline`(YYYY-MM-DD)이 있는 프로그램은 그 날짜까지 모집하고 이후에는 종료됩니다. 마감일이 없는 프로그램은 상시 또는 수시 모집이며, `status`(예: 운영 중, 상시 운영)는 자유 형식 텍스트입니다."
+
+[llms_rule_taxonomy]
+other = "`industry`와 `verticals`는 PitchBook 산업 분류(industry taxonomy, industry verticals)를 따르며 원문(영어) 표기를 사용합니다."
+
+[llms_rule_lang]
+other = "사이트는 영어·한국어 2개 언어로 제공됩니다. 이 파일은 한국어판 안내이며, 영어판은 {{ .url }} 에 있습니다."
+
+[llms_counts]
+other = "등록 프로그램 {{ .total }}건 (모집중 {{ .active }}건, 종료 {{ .closed }}건), 생성일 {{ .date }}. 모집 상태는 생성일 기준이므로 마감일을 오늘 날짜와 다시 비교하세요."
+
+[llms_data]
+other = "데이터"
+
+[llms_feed]
+other = "전체 프로그램 JSON 피드"
+
+[llms_feed_desc]
+other = "기업, 상태, 마감일, 산업, 버티컬, 지원 대상, 요약, 공식 URL, 추가일(`date`)·수정일(`lastmod`), 프로그램별 Markdown 주소"
+
+[llms_full]
+other = "전체 프로그램 Markdown (llms-full.txt)"
+
+[llms_full_desc]
+other = "모집중 프로그램의 전체 본문과 종료된 프로그램의 요약"
+
+[llms_open_programs]
+other = "모집중 프로그램 (마감 임박 순, 이어서 상시 모집)"
+
+[llms_pages]
+other = "안내 페이지"
+
+[llms_catalog]
+other = "프로그램 목록"
+
+[llms_catalog_desc]
+other = "모든 프로그램, 산업별 필터 제공"
+
+[llms_full_title]
+other = "전체 프로그램"
+
+[llms_full_note]
+other = "본 문서는 각 프로그램의 공식 페이지를 요약한 참고 자료입니다. 지원 자격과 일정은 반드시 공식 페이지에서 최종 확인하세요."
+
+[llms_full_counts]
+other = "생성일 {{ .date }}. 모집중 {{ .active }}건(마감 임박 순, 전체 본문 포함), 종료 {{ .closed }}건(요약만)."
+
+[llms_closed_programs]
+other = "종료된 프로그램 (요약)"
+
+[llms_company]
+other = "기업·운영 기관"
+
+[llms_state]
+other = "상태"
+
+[llms_deadline]
+other = "마감일"
+
+[llms_eligibility]
+other = "지원 대상"
+
+[llms_industry]
+other = "산업"
+
+[llms_verticals]
+other = "버티컬"
+
+[llms_official]
+other = "공식 페이지"
+
+[llms_webpage]
+other = "웹 페이지"
+
+[llms_updated]
+other = "최종 수정일"
+
+[llms_footer]
+other = "본 문서는 공식 프로그램 페이지를 요약한 참고 자료입니다. 지원 자격과 일정은 반드시 공식 페이지에서 최종 확인하세요."
+
+[llms_source]
+other = "출처"

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+
+# LLM-readable site guide: {{ "llms.txt" | absURL }} (Korean: {{ "ko/llms.txt" | absURL }})
+# All programs in one Markdown file: {{ "llms-full.txt" | absURL }}
+# Machine-readable program feed (JSON): {{ "programs/index.json" | absURL }}
+# Each program page also has a Markdown copy at <page URL>index.md

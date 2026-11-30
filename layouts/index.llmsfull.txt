@@ -1,0 +1,27 @@
+{{- /*
+  /llms-full.txt (and /ko/llms-full.txt) — every program in one Markdown file
+  for LLMs. Open programs carry their full body; closed programs carry only
+  key facts, to keep the file focused.
+*/ -}}
+{{- $sorted := partial "programs/sorted.html" . -}}
+{{- $programs := site.GetPage "programs" -}}
+# {{ site.Title }} — {{ T "llms_full_title" }}
+
+> {{ T "llms_summary" }}
+
+{{ T "llms_full_note" }} {{ T "llms_full_counts" (dict "active" (len $sorted.active) "closed" (len $sorted.closed) "date" (now.Format "2006-01-02")) }}
+
+- {{ site.Home.Permalink }}
+{{- with .OutputFormats.Get "llms" }}
+- {{ .Permalink }}
+{{- end }}
+{{- with $programs.OutputFormats.Get "json" }}
+- {{ .Permalink }}
+{{- end }}
+{{ range $sorted.active }}
+{{ partial "programs/markdown.md" (dict "page" . "level" 2 "body" true) }}
+{{- end }}
+# {{ T "llms_closed_programs" }}
+{{ range $sorted.closed }}
+{{ partial "programs/markdown.md" (dict "page" . "level" 2 "body" false) }}
+{{- end }}

@@ -36,7 +36,34 @@ googleAnalytics = "G-PBVELRYF72"
   priority = 0.5
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  # JSON on home is the Blowfish client-side search index (/index.json).
+  # llms / llmsfull emit /llms.txt (LLM site guide) and /llms-full.txt (all
+  # programs as one Markdown file), per language (/ko/llms.txt, ...).
+  home = ["HTML", "RSS", "JSON", "llms", "llmsfull"]
+  # JSON on the programs section is a machine-readable feed at
+  # /programs/index.json (layouts/programs/list.json).
+  section = ["HTML", "RSS", "JSON"]
+
+# LLM-oriented outputs. Program pages opt into "markdown" via `cascade` in
+# content/programs/_index*.md, producing /programs/<slug>/index.md next to the
+# HTML page (advertised with <link rel="alternate" type="text/markdown">).
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.llmsfull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"
 
 [related]
   threshold = 0

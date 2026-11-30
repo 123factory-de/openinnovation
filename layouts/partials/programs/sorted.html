@@ -1,0 +1,27 @@
+{{- /*
+  Programs of the current language split by build-time state, for the LLM
+  outputs. Returns dict:
+  - active: open programs — dated ones first (soonest deadline on top), then
+            undated (rolling / always-open) ones by title
+  - closed: closed programs — most recent deadline first, then undated by title
+*/ -}}
+{{- $programs := where site.RegularPages "Section" "programs" -}}
+{{- $activeDated := slice -}}
+{{- $activeUndated := slice -}}
+{{- $closedDated := slice -}}
+{{- $closedUndated := slice -}}
+{{- range $programs -}}
+  {{- $s := partial "programs/state.html" . -}}
+  {{- if $s.closed -}}
+    {{- if $s.deadline }}{{ $closedDated = $closedDated | append . }}{{ else }}{{ $closedUndated = $closedUndated | append . }}{{ end -}}
+  {{- else -}}
+    {{- if $s.deadline }}{{ $activeDated = $activeDated | append . }}{{ else }}{{ $activeUndated = $activeUndated | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $active := slice -}}
+{{- range sort $activeDated "Params.deadline" "asc" }}{{ $active = $active | append . }}{{ end -}}
+{{- range sort $activeUndated "Title" "asc" }}{{ $active = $active | append . }}{{ end -}}
+{{- $closed := slice -}}
+{{- range sort $closedDated "Params.deadline" "desc" }}{{ $closed = $closed | append . }}{{ end -}}
+{{- range sort $closedUndated "Title" "asc" }}{{ $closed = $closed | append . }}{{ end -}}
+{{- return dict "active" $active "closed" $closed -}}

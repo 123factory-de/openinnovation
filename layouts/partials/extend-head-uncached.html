@@ -1,0 +1,14 @@
+{{- /*
+  Blowfish head hook (per page). Points crawlers and agents on the home page
+  at the machine-readable program feed and the LLM site guide. Per-page
+  Markdown alternates are already emitted by the theme from
+  .AlternativeOutputFormats.
+*/ -}}
+{{- if .IsHome }}
+{{- with (site.GetPage "programs").OutputFormats.Get "json" }}
+<link rel="alternate" type="application/json" href="{{ .Permalink }}" title="{{ site.Title }} — programs JSON feed">
+{{- end }}
+{{- with .OutputFormats.Get "llms" }}
+<link rel="help" type="text/plain" href="{{ .Permalink }}" title="llms.txt">
+{{- end }}
+{{- end }}

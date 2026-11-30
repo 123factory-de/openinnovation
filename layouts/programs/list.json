@@ -1,0 +1,41 @@
+{{- /*
+  /programs/index.json (and /ko/programs/index.json) — machine-readable feed of
+  every program in the current language, newest first. Intended for LLMs and
+  agents: filter by `date` (added) or `lastmod` (last changed), or by `closed`
+  / `deadline`. `closed` and `state` are as of `generated`; re-check `deadline`
+  against today's date. Missing values are "" (or [] for lists), never omitted,
+  so every record has the same shape.
+*/ -}}
+{{- $programs := slice -}}
+{{- range (where site.RegularPages "Section" "programs").ByDate.Reverse -}}
+  {{- $s := partial "programs/state.html" . -}}
+  {{- $markdownURL := "" -}}
+  {{- with .OutputFormats.Get "markdown" }}{{ $markdownURL = .Permalink }}{{ end -}}
+  {{- $programs = $programs | append (dict
+    "slug" .File.ContentBaseName
+    "url" .Permalink
+    "markdown_url" $markdownURL
+    "title" .Title
+    "company" (.Params.company | default "")
+    "summary" (.Params.summary | default "")
+    "official_url" (.Params.externalUrl | default "")
+    "status" $s.status
+    "deadline" $s.deadline
+    "closed" $s.closed
+    "state" $s.label
+    "eligibility" (.Params.eligibility | default slice)
+    "industry" (.Params.industry | default slice)
+    "verticals" (.Params.verticals | default slice)
+    "date" (.Date.Format "2006-01-02")
+    "lastmod" (.Lastmod.Format "2006-01-02")
+  ) -}}
+{{- end -}}
+{{- $docs := "" -}}
+{{- with site.Home.OutputFormats.Get "llms" }}{{ $docs = .Permalink }}{{ end -}}
+{{- dict
+  "generated" (now.Format "2006-01-02T15:04:05Z07:00")
+  "language" site.Language.Lang
+  "count" (len $programs)
+  "docs" $docs
+  "programs" $programs
+| jsonify (dict "indent" "  ") -}}

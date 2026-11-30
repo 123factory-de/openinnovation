@@ -1,0 +1,92 @@
+{{- /*
+  schema.org JSON-LD for search engines and LLM crawlers. Overrides the
+  Blowfish theme's schema.html (which marks every page as an Article by a
+  Person). Called from the theme's head.html.
+  - Home: WebSite, the operating Organization, and the program directory as a
+    Dataset whose distributions are the JSON feed, llms.txt and llms-full.txt.
+  - Program pages: WebPage about a Service provided by the program's company
+    (audience = eligibility, category = industry, keywords = verticals).
+    schema.org has no application-deadline property, so the deadline and
+    open/closed state are carried in the description.
+  - Other pages (program list, taxonomies): CollectionPage.
+*/ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $lang := site.Language.Lang -}}
+{{- $org := dict "@type" "Organization" "@id" $orgID "name" "123 Factory GmbH" "url" "https://www.123factory.de/" -}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $siteID
+  "name" site.Title
+  "url" $home
+  "inLanguage" $lang
+  "description" site.Params.description
+  "publisher" (dict "@id" $orgID)
+-}}
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $programs := where site.RegularPages "Section" "programs" -}}
+  {{- $dist := slice -}}
+  {{- with (site.GetPage "programs").OutputFormats.Get "json" -}}
+    {{- $dist = $dist | append (dict "@type" "DataDownload" "encodingFormat" "application/json" "contentUrl" .Permalink "name" "Programs JSON feed") -}}
+  {{- end -}}
+  {{- with .OutputFormats.Get "llms" -}}
+    {{- $dist = $dist | append (dict "@type" "DataDownload" "encodingFormat" "text/plain" "contentUrl" .Permalink "name" "llms.txt — LLM site guide") -}}
+  {{- end -}}
+  {{- with .OutputFormats.Get "llmsfull" -}}
+    {{- $dist = $dist | append (dict "@type" "DataDownload" "encodingFormat" "text/plain" "contentUrl" .Permalink "name" "llms-full.txt — all programs") -}}
+  {{- end -}}
+  {{- $dataset := dict
+    "@type" "Dataset"
+    "@id" (printf "%s#dataset" $home)
+    "name" (printf "%s — %s" site.Title site.Params.description)
+    "description" (T "llms_summary")
+    "url" $home
+    "inLanguage" $lang
+    "creator" (dict "@id" $orgID)
+    "isAccessibleForFree" true
+    "keywords" (slice "open innovation" "corporate innovation" "venture client" "startup accelerator" "startup challenge")
+    "distribution" $dist
+  -}}
+  {{- with $programs -}}
+    {{- $dataset = merge $dataset (dict "dateModified" ((index .ByLastmod.Reverse 0).Lastmod.Format "2006-01-02")) -}}
+  {{- end -}}
+  {{- $graph = slice $website $org $dataset -}}
+{{- else if and .IsPage (eq .Section "programs") -}}
+  {{- $s := partial "programs/state.html" . -}}
+  {{- $desc := .Params.summary | default .Description | default site.Params.description -}}
+  {{- $desc = printf "%s (%s: %s)" $desc (T "llms_state") $s.label -}}
+  {{- $service := dict "@type" "Service" "name" .Title "description" $desc -}}
+  {{- with .Params.externalUrl }}{{ $service = merge $service (dict "url" .) }}{{ end -}}
+  {{- with .Params.company }}{{ $service = merge $service (dict "provider" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+  {{- with .Params.eligibility }}{{ $service = merge $service (dict "audience" (dict "@type" "Audience" "audienceType" (delimit . ", "))) }}{{ end -}}
+  {{- with .Params.industry }}{{ $service = merge $service (dict "category" .) }}{{ end -}}
+  {{- $page := dict
+    "@type" "WebPage"
+    "@id" .Permalink
+    "url" .Permalink
+    "name" .Title
+    "description" $desc
+    "inLanguage" $lang
+    "isPartOf" (dict "@id" $siteID)
+    "datePublished" (.Date.Format "2006-01-02")
+    "dateModified" (.Lastmod.Format "2006-01-02")
+    "about" $service
+  -}}
+  {{- with .Params.verticals }}{{ $page = merge $page (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- with .Resources.GetMatch "feature*" }}{{ $page = merge $page (dict "primaryImageOfPage" .Permalink) }}{{ end -}}
+  {{- $graph = slice $page $website $org -}}
+{{- else -}}
+  {{- $page := dict
+    "@type" "CollectionPage"
+    "@id" .Permalink
+    "url" .Permalink
+    "name" .Title
+    "inLanguage" $lang
+    "isPartOf" (dict "@id" $siteID)
+  -}}
+  {{- with .Description }}{{ $page = merge $page (dict "description" .) }}{{ end -}}
+  {{- $graph = slice $page $website $org -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
